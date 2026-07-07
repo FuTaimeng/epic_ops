@@ -160,7 +160,7 @@ std::tuple<at::Tensor, at::Tensor> ball_query_cuda(
   auto indices = at::empty({query.size(0), num_samples}, batch_indices.options());
   auto num_points_per_query = at::empty({query.size(0)}, batch_indices.options());
 
-  AT_DISPATCH_FLOATING_TYPES(points.type(), "ball_query_cuda", [&] {
+  AT_DISPATCH_FLOATING_TYPES(points.scalar_type(), "ball_query_cuda", [&] {
     if (batch_indices.scalar_type() == at::kInt) {
       ball_query_cuda_impl<scalar_t, int32_t>(
           indices,

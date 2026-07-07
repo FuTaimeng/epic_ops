@@ -1,6 +1,7 @@
 #pragma once
 
 #include <c10/cuda/CUDACachingAllocator.h>
+#include <thrust/system/cuda/execution_policy.h>
 
 namespace epic_ops::utils {
 

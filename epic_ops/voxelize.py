@@ -4,8 +4,15 @@ import io
 
 import torch
 
-with redirect_stdout(io.StringIO()):
-    import open3d.ml.torch as ml3d
+# Open3D's custom op is only used through torch.ops.open3d.voxelize below.
+# When Open3D is not importable (e.g. on Blackwell / modern PyTorch), we
+# transparently register a pure-PyTorch equivalent.
+try:
+    with redirect_stdout(io.StringIO()):
+        import open3d.ml.torch as ml3d  # noqa: F401
+except Exception:
+    from ._open3d_shim import register_open3d_voxelize_shim
+    register_open3d_voxelize_shim()
 
 from .expand import expand_csr
 

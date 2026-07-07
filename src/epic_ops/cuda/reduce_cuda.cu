@@ -170,7 +170,7 @@ at::Tensor segmented_reduce_cuda(
 
   auto output = at::empty({num_segments, num_channels}, values.options());
 
-  AT_DISPATCH_FLOATING_TYPES(values.type(), "segmented_reduce_cuda", [&] {
+  AT_DISPATCH_FLOATING_TYPES(values.scalar_type(), "segmented_reduce_cuda", [&] {
     if (segment_offsets_begin.scalar_type() == at::kInt) {
       if (num_channels == 1) {
         segmented_reduce_cuda_impl<scalar_t, int32_t, 1>(
@@ -281,7 +281,7 @@ std::tuple<at::Tensor, at::Tensor> segmented_maxpool_cuda(
   auto output = at::empty({num_segments, num_channels}, values.options());
   auto max_indices = at::empty({num_segments, num_channels}, segment_offsets_begin.options());
 
-  AT_DISPATCH_FLOATING_TYPES(values.type(), "segmented_maxpool_cuda", [&] {
+  AT_DISPATCH_FLOATING_TYPES(values.scalar_type(), "segmented_maxpool_cuda", [&] {
     if (segment_offsets_begin.scalar_type() == at::kInt) {
       segmented_maxpool_cuda_impl<scalar_t, int32_t>(
           output, max_indices, values, segment_offsets_begin, segment_offsets_end);

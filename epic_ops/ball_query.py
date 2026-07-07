@@ -4,8 +4,14 @@ import io
 
 import torch
 
-with redirect_stdout(io.StringIO()):
-    import open3d.ml.torch as ml3d
+# Open3D is only used by ``ball_query_fast`` (spatial hash table / fixed radius
+# search). The main ``ball_query`` path uses our own C++ op. Import Open3D
+# lazily so the module loads even when Open3D's PyTorch extension is mismatched.
+try:
+    with redirect_stdout(io.StringIO()):
+        import open3d.ml.torch as ml3d  # noqa: F401
+except Exception:
+    ml3d = None
 
 
 @torch.no_grad()
